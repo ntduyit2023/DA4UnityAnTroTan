@@ -1,0 +1,795 @@
+fileFormatVersion: 2
+guid: 77f41f344577af44298504e6dd6a7697
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -5212273758065824723
+    second: Stalactite_Normal_Intact
+  - first:
+      213: 1046271754514249611
+    second: Stalactite_Normal_DustStub
+  - first:
+      213: -5830133404794293940
+    second: Stalactite_Normal_Rock
+  - first:
+      213: -8525903323199445424
+    second: Stalactite_Normal_Shatter_0
+  - first:
+      213: 2489440200601198379
+    second: Stalactite_Normal_Shatter_1
+  - first:
+      213: 8197883644643693410
+    second: Stalactite_Normal_Shatter_2
+  - first:
+      213: 8279779818240439521
+    second: Stalactite_Normal_Shatter_3
+  - first:
+      213: -5387587517833328440
+    second: Stalactite_Normal_Shatter_4
+  - first:
+      213: 5538138156818422877
+    second: Stalactite_Normal_Regrow_0
+  - first:
+      213: 8231010654217089262
+    second: Stalactite_Normal_Regrow_1
+  - first:
+      213: -6618569634929050916
+    second: Stalactite_Normal_Regrow_2
+  - first:
+      213: 5737608562442511411
+    second: Stalactite_Giant_Intact
+  - first:
+      213: 626558088859942044
+    second: Stalactite_Giant_DustStub
+  - first:
+      213: 2353646112117040133
+    second: Stalactite_Giant_Rock
+  - first:
+      213: 8108691521497155558
+    second: Stalactite_Giant_Shatter_0
+  - first:
+      213: -4116182412084364998
+    second: Stalactite_Giant_Shatter_1
+  - first:
+      213: -2626229419783587755
+    second: Stalactite_Giant_Shatter_2
+  - first:
+      213: -7656202497806185516
+    second: Stalactite_Giant_Shatter_3
+  - first:
+      213: -6750249467734847614
+    second: Stalactite_Giant_Shatter_4
+  - first:
+      213: -7701832378126328962
+    second: Stalactite_Giant_Regrow_0
+  - first:
+      213: -7605256519408285081
+    second: Stalactite_Giant_Regrow_1
+  - first:
+      213: -2928098725907807564
+    second: Stalactite_Giant_Regrow_2
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Stalactite_Normal_Intact
+      rect:
+        serializedVersion: 2
+        x: 34
+        y: 1824
+        width: 29
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 1}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d2c656202a84aa7b0800000000000000
+      internalID: -5212273758065824723
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Stalactite_Normal_DustStub
+      rect:
+        serializedVersion: 2
+        x: 34
+        y: 1711
+        width: 29
+        height: 17
+      alignment: 9
+      pivot: {x: 0.5, y: 1}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b87b85a0e9a158e00800000000000000
+      internalID: 1046271754514249611
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Stalactite_Normal_Rock
+      rect:
+        serializedVersion: 2
+        x: 34
+        y: 1644
+        width: 25
+        height: 57
+      alignment: 9
+      pivot: {x: 0.5, y: 1}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c41f816ce84371fa0800000000000000
+      internalID: -5830133404794293940
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Stalactite_Normal_Shatter_0
+      rect:
+        serializedVersion: 2
+        x: 31
+        y: 1136
+        width: 35
+        height: 54
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 056ef578918eda980800000000000000
+      internalID: -8525903323199445424
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Stalactite_Normal_Shatter_1
+      rect:
+        serializedVersion: 2
+        x: 26
+        y: 976
+        width: 46
+        height: 43
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b2f596e3ca44c8220800000000000000
+      internalID: 2489440200601198379
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Stalactite_Normal_Shatter_2
+      rect:
+        serializedVersion: 2
+        x: 23
+        y: 812
+        width: 54
+        height: 41
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 263d8f49dbbb4c170800000000000000
+      internalID: 8197883644643693410
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Stalactite_Normal_Shatter_3
+      rect:
+        serializedVersion: 2
+        x: 20
+        y: 650
+        width: 58
+        height: 37
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1e47ba460efa7e270800000000000000
+      internalID: 8279779818240439521
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Stalactite_Normal_Shatter_4
+      rect:
+        serializedVersion: 2
+        x: 21
+        y: 489
+        width: 59
+        height: 35
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8c8473b72b17b35b0800000000000000
+      internalID: -5387587517833328440
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Stalactite_Normal_Regrow_0
+      rect:
+        serializedVersion: 2
+        x: 34
+        y: 425
+        width: 29
+        height: 23
+      alignment: 9
+      pivot: {x: 0.5, y: 1}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d5cd232bf4b6bdc40800000000000000
+      internalID: 5538138156818422877
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Stalactite_Normal_Regrow_1
+      rect:
+        serializedVersion: 2
+        x: 34
+        y: 250
+        width: 29
+        height: 38
+      alignment: 9
+      pivot: {x: 0.5, y: 1}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ee0b01b849c6a3270800000000000000
+      internalID: 8231010654217089262
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Stalactite_Normal_Regrow_2
+      rect:
+        serializedVersion: 2
+        x: 34
+        y: 77
+        width: 29
+        height: 51
+      alignment: 9
+      pivot: {x: 0.5, y: 1}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cdafdd4dbfd1624a0800000000000000
+      internalID: -6618569634929050916
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Stalactite_Giant_Intact
+      rect:
+        serializedVersion: 2
+        x: 130
+        y: 1838
+        width: 29
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 1}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 33420a0a69410af40800000000000000
+      internalID: 5737608562442511411
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Stalactite_Giant_DustStub
+      rect:
+        serializedVersion: 2
+        x: 130
+        y: 1725
+        width: 29
+        height: 17
+      alignment: 9
+      pivot: {x: 0.5, y: 1}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c9cf4ad134bf1b800800000000000000
+      internalID: 626558088859942044
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Stalactite_Giant_Rock
+      rect:
+        serializedVersion: 2
+        x: 130
+        y: 1645
+        width: 25
+        height: 57
+      alignment: 9
+      pivot: {x: 0.5, y: 1}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 50427b73ba4d9a020800000000000000
+      internalID: 2353646112117040133
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Stalactite_Giant_Shatter_0
+      rect:
+        serializedVersion: 2
+        x: 127
+        y: 1136
+        width: 35
+        height: 54
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6e74f042afbd78070800000000000000
+      internalID: 8108691521497155558
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Stalactite_Giant_Shatter_1
+      rect:
+        serializedVersion: 2
+        x: 122
+        y: 976
+        width: 46
+        height: 43
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a39300997e160e6c0800000000000000
+      internalID: -4116182412084364998
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Stalactite_Giant_Shatter_2
+      rect:
+        serializedVersion: 2
+        x: 119
+        y: 812
+        width: 54
+        height: 41
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5587e1fc142cd8bd0800000000000000
+      internalID: -2626229419783587755
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Stalactite_Giant_Shatter_3
+      rect:
+        serializedVersion: 2
+        x: 116
+        y: 650
+        width: 58
+        height: 37
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4dbcdcd7464bfb590800000000000000
+      internalID: -7656202497806185516
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Stalactite_Giant_Shatter_4
+      rect:
+        serializedVersion: 2
+        x: 117
+        y: 489
+        width: 59
+        height: 35
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 28f056a9fdb4252a0800000000000000
+      internalID: -6750249467734847614
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Stalactite_Giant_Regrow_0
+      rect:
+        serializedVersion: 2
+        x: 130
+        y: 439
+        width: 29
+        height: 23
+      alignment: 9
+      pivot: {x: 0.5, y: 1}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e7b9d2612489d1590800000000000000
+      internalID: -7701832378126328962
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Stalactite_Giant_Regrow_1
+      rect:
+        serializedVersion: 2
+        x: 130
+        y: 264
+        width: 29
+        height: 38
+      alignment: 9
+      pivot: {x: 0.5, y: 1}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 76a02fe6d73b47690800000000000000
+      internalID: -7605256519408285081
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Stalactite_Giant_Regrow_2
+      rect:
+        serializedVersion: 2
+        x: 130
+        y: 91
+        width: 29
+        height: 51
+      alignment: 9
+      pivot: {x: 0.5, y: 1}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4b2cdf6f8bd4d57d0800000000000000
+      internalID: -2928098725907807564
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: d7399f01dc3d2daf0800000000000000
+    internalID: -373002941411781763
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Stalactite_Giant_DustStub: 626558088859942044
+      Stalactite_Giant_Intact: 5737608562442511411
+      Stalactite_Giant_Regrow_0: -7701832378126328962
+      Stalactite_Giant_Regrow_1: -7605256519408285081
+      Stalactite_Giant_Regrow_2: -2928098725907807564
+      Stalactite_Giant_Rock: 2353646112117040133
+      Stalactite_Giant_Shatter_0: 8108691521497155558
+      Stalactite_Giant_Shatter_1: -4116182412084364998
+      Stalactite_Giant_Shatter_2: -2626229419783587755
+      Stalactite_Giant_Shatter_3: -7656202497806185516
+      Stalactite_Giant_Shatter_4: -6750249467734847614
+      Stalactite_Normal_DustStub: 1046271754514249611
+      Stalactite_Normal_Intact: -5212273758065824723
+      Stalactite_Normal_Regrow_0: 5538138156818422877
+      Stalactite_Normal_Regrow_1: 8231010654217089262
+      Stalactite_Normal_Regrow_2: -6618569634929050916
+      Stalactite_Normal_Rock: -5830133404794293940
+      Stalactite_Normal_Shatter_0: -8525903323199445424
+      Stalactite_Normal_Shatter_1: 2489440200601198379
+      Stalactite_Normal_Shatter_2: 8197883644643693410
+      Stalactite_Normal_Shatter_3: 8279779818240439521
+      Stalactite_Normal_Shatter_4: -5387587517833328440
+      stalactites_0: -5696307001442548454
+      stalactites_1: -373002941411781763
+      stalactites_10: 721681101236833356
+      stalactites_100: 6513019023980956900
+      stalactites_101: -7475709866989799383
+      stalactites_102: 586490342037563768
+      stalactites_103: 8718329974521599972
+      stalactites_104: 5340541085226020610
+      stalactites_105: 8145766655664784945
+      stalactites_11: 646658127724452576
+      stalactites_12: 6734540078933027376
+      stalactites_13: 2318412603403499620
+      stalactites_14: 8385547988105115611
+      stalactites_15: 7152043144128011482
+      stalactites_16: 4849034879052229486
+      stalactites_17: -3282713241902620777
+      stalactites_18: 7114378860160789640
+      stalactites_19: 6322879179503596805
+      stalactites_2: 6258169408424254000
+      stalactites_20: 1666715196932976023
+      stalactites_21: 7415465231001302262
+      stalactites_22: 2907697314557222545
+      stalactites_23: -287059055973713887
+      stalactites_24: -2543752407649618809
+      stalactites_25: -2385331813858198620
+      stalactites_26: 4660803961084761140
+      stalactites_27: -6465715879035952422
+      stalactites_28: -3009627866013788084
+      stalactites_29: 2746143009485099520
+      stalactites_3: 1801264737914116766
+      stalactites_30: -8936188462261529172
+      stalactites_31: -4504875942295408271
+      stalactites_32: 703593719781179714
+      stalactites_33: -1449288039167268379
+      stalactites_34: -1548629952524174935
+      stalactites_35: -2928086821171737373
+      stalactites_36: 8201032142616116336
+      stalactites_37: 4203903134034407577
+      stalactites_38: 8031554714270251121
+      stalactites_39: -7957833170730116401
+      stalactites_4: -1499876376691996512
+      stalactites_40: 2261184699132087361
+      stalactites_41: 3185089457543912330
+      stalactites_42: 7827589498392869599
+      stalactites_43: 3089055888483453951
+      stalactites_44: -7335063982110951032
+      stalactites_45: 2743928015890321824
+      stalactites_46: 5943942693303558770
+      stalactites_47: 285827621027925941
+      stalactites_48: 8471429683996079307
+      stalactites_49: 2051408502211258869
+      stalactites_5: -7256311765971431685
+      stalactites_50: 3616797542256184631
+      stalactites_51: 6219939997292954368
+      stalactites_52: 1000606834642040778
+      stalactites_53: 704036146565283981
+      stalactites_54: -4487650257230154349
+      stalactites_55: 111974725971248176
+      stalactites_56: 6929587371959094304
+      stalactites_57: 7832278691280402457
+      stalactites_58: 5551560161885042933
+      stalactites_59: 1627096511657251044
+      stalactites_6: 4148069266045125263
+      stalactites_60: 5289640498920863714
+      stalactites_61: 5084364019654077334
+      stalactites_62: 6170843677828274622
+      stalactites_63: 3886323609737579717
+      stalactites_64: 5979335611643266041
+      stalactites_65: -1869179411393559643
+      stalactites_66: -7272566379586477122
+      stalactites_67: 2702626104634308864
+      stalactites_68: -615515576824462730
+      stalactites_69: -3846101751040400656
+      stalactites_7: 3000637552945894379
+      stalactites_70: -5484958612754894397
+      stalactites_71: 700509537803074841
+      stalactites_72: 1074284273607806046
+      stalactites_73: -2268150624177557075
+      stalactites_74: -3748197639249096168
+      stalactites_75: -719330990779564538
+      stalactites_76: 1284664313565682991
+      stalactites_77: -522146978770965095
+      stalactites_78: -3858610063436819225
+      stalactites_79: 6557661509060497644
+      stalactites_8: 2176277139620125559
+      stalactites_80: 1385690998926455986
+      stalactites_81: -8169503641257362356
+      stalactites_82: 6022344380071158814
+      stalactites_83: -4780842867360169956
+      stalactites_84: -8707123839252512210
+      stalactites_85: 3781148707815206031
+      stalactites_86: -7668235810332130000
+      stalactites_87: -208405804934347189
+      stalactites_88: -1672111882177349038
+      stalactites_89: -8775462066241290340
+      stalactites_9: -4449783484636665693
+      stalactites_90: 6749390808038875880
+      stalactites_91: 2605036619568519651
+      stalactites_92: -5522858791621113383
+      stalactites_93: -1581071632557064770
+      stalactites_94: -8720604692451543559
+      stalactites_95: -2970824899809109718
+      stalactites_96: -6574418735723107014
+      stalactites_97: 6123669546937109845
+      stalactites_98: 6240170340698074512
+      stalactites_99: 4437543126832770350
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

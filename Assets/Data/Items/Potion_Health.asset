@@ -1,0 +1,28 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8424f70d668ebaf43bc20d21e82404ee, type: 3}
+  m_Name: Potion_Health
+  m_EditorClassIdentifier: Assembly-CSharp::Game.InventorySystem.ItemData
+  itemId: potion_health
+  itemName: "Thu\u1ed1c h\u1ed3i m\u00e1u"
+  description: "Thu\u1ED1c h\u1ED3i ph\u1EE5c. H\u1ED3i 30 m\xE1u.\n"
+  icon: {fileID: -8309026227576324564, guid: b153d1549ab2d6041846eb60f6697bc8, type: 3}
+  itemType: 0
+  equipSlot: 0
+  rarity: 0
+  isStackable: 1
+  maxStackSize: 99
+  bonusAttack: 0
+  bonusArmor: 0
+  bonusHealth: 0
+  bonusMoveSpeed: 0
+  healAmount: 30

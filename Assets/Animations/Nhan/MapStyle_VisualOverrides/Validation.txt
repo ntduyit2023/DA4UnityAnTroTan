@@ -1,0 +1,4 @@
+Swordsman: PASS 8 clips, seven frames, original timing/events/loops, unchanged transform.
+Enchantress: PASS 20 clips, seven frames, original timing/events/loops, unchanged transform.
+Archer: PASS 8 clips, seven frames, original timing/events/loops, unchanged transform.
+Live instances: Archer=8, Enchantress=9, Swordsman=8

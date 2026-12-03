@@ -1,0 +1,656 @@
+fileFormatVersion: 2
+guid: d9e9f9a96786b114ab48e65d535f508d
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -856085545168688419
+    second: ice_0
+  - first:
+      213: -1054573163461033994
+    second: ice_1
+  - first:
+      213: -4747277866943198223
+    second: ice_2
+  - first:
+      213: -4621826098645276579
+    second: ice_3
+  - first:
+      213: 6655876435703727693
+    second: ice_4
+  - first:
+      213: -5679005837793796318
+    second: ice_5
+  - first:
+      213: -5247323767709746719
+    second: ice_6
+  - first:
+      213: -8207533070043343097
+    second: ice_7
+  - first:
+      213: 3061230420963791635
+    second: ice_8
+  - first:
+      213: 793837492680413095
+    second: ice_9
+  - first:
+      213: -1393516777639934545
+    second: ice_10
+  - first:
+      213: 7444627978472932131
+    second: ice_11
+  - first:
+      213: 4587956794681966518
+    second: ice_12
+  - first:
+      213: 1269928239835390221
+    second: ice_13
+  - first:
+      213: -1730731814140972012
+    second: ice_14
+  - first:
+      213: 6349967270860800566
+    second: ice_15
+  - first:
+      213: -8440761591822105439
+    second: ice_16
+  - first:
+      213: 7243321324761738185
+    second: ice_17
+  - first:
+      213: 764295426477677168
+    second: ice_18
+  - first:
+      213: -1687133979563530973
+    second: ice_19
+  - first:
+      213: 4490995392412040270
+    second: ice_20
+  - first:
+      213: 4204003012812737219
+    second: ice_21
+  - first:
+      213: 5545791890442699966
+    second: ice_22
+  - first:
+      213: 650335969854735392
+    second: ice_23
+  - first:
+      213: 6782927114452484720
+    second: ice_24
+  - first:
+      213: 5203509646722613495
+    second: ice_25
+  - first:
+      213: 8224932428902959836
+    second: ice_26
+  - first:
+      213: -5044549583367848605
+    second: ice_27
+  - first:
+      213: -4835684559804798818
+    second: ice_28
+  - first:
+      213: 1975917936303882888
+    second: ice_29
+  - first:
+      213: 612433613179423349
+    second: ice_30
+  - first:
+      213: -7795593191240328329
+    second: ice_31
+  - first:
+      213: -742194208156845169
+    second: ice_32
+  - first:
+      213: 5806060456847189623
+    second: ice_33
+  - first:
+      213: -4931548220809720127
+    second: ice_34
+  - first:
+      213: -176194268908339080
+    second: ice_35
+  - first:
+      213: -6627730903477311261
+    second: ice_36
+  - first:
+      213: -8982789062353196847
+    second: ice_37
+  - first:
+      213: 4501335796395541778
+    second: ice_38
+  - first:
+      213: -634335536740896012
+    second: ice_39
+  - first:
+      213: -7803969657025388979
+    second: ice_40
+  - first:
+      213: 3712865033760414426
+    second: ice_41
+  - first:
+      213: -4523643906087589705
+    second: ice_42
+  - first:
+      213: -8814514365674255433
+    second: ice_43
+  - first:
+      213: -1498507646746542574
+    second: ice_44
+  - first:
+      213: 471094844382247652
+    second: ice_45
+  - first:
+      213: 281034340995597683
+    second: ice_46
+  - first:
+      213: 2047858447745994077
+    second: ice_47
+  - first:
+      213: -8185359469890185669
+    second: ice_48
+  - first:
+      213: -6391226546635475636
+    second: ice_49
+  - first:
+      213: 3925824290962411977
+    second: ice_50
+  - first:
+      213: -4335530254704268278
+    second: ice_51
+  - first:
+      213: -2473117744468196888
+    second: ice_52
+  - first:
+      213: 3746577915229472787
+    second: ice_53
+  - first:
+      213: 1374818164865568850
+    second: ice_54
+  - first:
+      213: -6223586493272219922
+    second: ice_55
+  - first:
+      213: 7655199600646419548
+    second: ice_56
+  - first:
+      213: -254308489129411357
+    second: ice_57
+  - first:
+      213: -1599644118443873123
+    second: ice_58
+  - first:
+      213: 6267430636836999557
+    second: ice_59
+  - first:
+      213: 8015344736793575985
+    second: ice_60
+  - first:
+      213: -3047406768057667559
+    second: ice_61
+  - first:
+      213: -3483347453661576621
+    second: ice_62
+  - first:
+      213: 1369502051101167956
+    second: ice_63
+  - first:
+      213: 8128315673244641210
+    second: ice_64
+  - first:
+      213: -1528262525895750038
+    second: ice_65
+  - first:
+      213: -4880956292058011017
+    second: ice_66
+  - first:
+      213: -4758688741452922316
+    second: ice_67
+  - first:
+      213: -4033614234129877739
+    second: ice_68
+  - first:
+      213: -8038810599082860422
+    second: ice_69
+  - first:
+      213: 8563192093693188637
+    second: ice_70
+  - first:
+      213: -1926541919051707720
+    second: ice_71
+  - first:
+      213: -1020416552355465520
+    second: ice_72
+  - first:
+      213: -2343517397595732003
+    second: ice_73
+  - first:
+      213: 3794381296678337149
+    second: ice_74
+  - first:
+      213: 6845109459555037297
+    second: ice_75
+  - first:
+      213: -4540074447093761714
+    second: ice_76
+  - first:
+      213: -2856430351413307003
+    second: ice_77
+  - first:
+      213: -7526372133623910249
+    second: ice_78
+  - first:
+      213: -7892830204142082747
+    second: ice_79
+  - first:
+      213: 4208433466679833782
+    second: ice_80
+  - first:
+      213: 8395978457606269725
+    second: ice_81
+  - first:
+      213: -6447320350637652976
+    second: ice_82
+  - first:
+      213: -449382715467498703
+    second: ice_83
+  - first:
+      213: -6982936978469090834
+    second: ice_84
+  - first:
+      213: -7791198769729206955
+    second: ice_85
+  - first:
+      213: -8484980705887478285
+    second: ice_86
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: ice_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 697
+        width: 362
+        height: 389
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ddaafde7bb29e14f0800000000000000
+      internalID: -856085545168688419
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ice_1
+      rect:
+        serializedVersion: 2
+        x: 362
+        y: 702
+        width: 362
+        height: 384
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6ffbe329b476d51f0800000000000000
+      internalID: -1054573163461033994
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ice_2
+      rect:
+        serializedVersion: 2
+        x: 726
+        y: 700
+        width: 362
+        height: 377
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1fbc6c2aee74e1eb0800000000000000
+      internalID: -4747277866943198223
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ice_3
+      rect:
+        serializedVersion: 2
+        x: 1072
+        y: 697
+        width: 362
+        height: 382
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d586e9896a9fbdfb0800000000000000
+      internalID: -4621826098645276579
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ice_4
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 362
+        width: 362
+        height: 330
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d46830b9a5c6e5c50800000000000000
+      internalID: 6655876435703727693
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ice_5
+      rect:
+        serializedVersion: 2
+        x: 362
+        y: 362
+        width: 362
+        height: 335
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 22f5ee8774e1031b0800000000000000
+      internalID: -5679005837793796318
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ice_6
+      rect:
+        serializedVersion: 2
+        x: 724
+        y: 362
+        width: 362
+        height: 338
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1e93234b5d2cd27b0800000000000000
+      internalID: -5247323767709746719
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ice_7
+      rect:
+        serializedVersion: 2
+        x: 1084
+        y: 367
+        width: 362
+        height: 330
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7079bcd782cf81e80800000000000000
+      internalID: -8207533070043343097
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ice_8
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 362
+        height: 362
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3139a2949dcab7a20800000000000000
+      internalID: 3061230420963791635
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ice_9
+      rect:
+        serializedVersion: 2
+        x: 362
+        y: 0
+        width: 362
+        height: 362
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7af4a906ef6440b00800000000000000
+      internalID: 793837492680413095
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ice_10
+      rect:
+        serializedVersion: 2
+        x: 724
+        y: 0
+        width: 362
+        height: 362
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fa58938bfdb39ace0800000000000000
+      internalID: -1393516777639934545
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ice_11
+      rect:
+        serializedVersion: 2
+        x: 1086
+        y: 0
+        width: 362
+        height: 362
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 32340ddf3b1a05760800000000000000
+      internalID: 7444627978472932131
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries:
+      - key: SpriteEditor.SliceSettings
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":4.0,"y":3.0},"gridSpriteSize":{"x":362.0,"y":362.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":2,"keepEmptyRects":false,"isAlternate":false}'
+    nameFileIdTable:
+      ice_0: -856085545168688419
+      ice_1: -1054573163461033994
+      ice_10: -1393516777639934545
+      ice_11: 7444627978472932131
+      ice_2: -4747277866943198223
+      ice_3: -4621826098645276579
+      ice_4: 6655876435703727693
+      ice_5: -5679005837793796318
+      ice_6: -5247323767709746719
+      ice_7: -8207533070043343097
+      ice_8: 3061230420963791635
+      ice_9: 793837492680413095
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

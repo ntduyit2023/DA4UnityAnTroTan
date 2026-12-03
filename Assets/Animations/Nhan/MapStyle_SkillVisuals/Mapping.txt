@@ -1,0 +1,6 @@
+NormalArrow -> Assets/Sprites/Nhan/Archer_MapStyle_7F/Projectiles_8F/Arrow_Normal_8F.png | 8 frames | 0.6666667s
+PoisonArrow -> Assets/Sprites/Nhan/Archer_MapStyle_7F/Projectiles_8F/Arrow_Skill1_Poison_8F.png | 8 frames | 0.4833333s
+MagicArrow -> Assets/Sprites/Nhan/Archer_MapStyle_7F/Projectiles_8F/Arrow_Skill2_Lightning_8F.png | 8 frames | 0.9833333s
+MagicOrb -> Assets/Sprites/Nhan/Enchantress_MapStyle_7F/Effects/Skill2_PoisonZone.png | 8 frames | 1.45s
+Swordsman_Special1_FX -> Assets/Sprites/Nhan/Swordsman_MapStyle_7F/Effects/Skill1_FireSlash.png | 8 frames | 0.4666667s
+Swordsman_Special2_FX -> Assets/Sprites/Nhan/Swordsman_MapStyle_7F/Effects/Skill2_IceWave.png | 8 frames | 0.3666667s

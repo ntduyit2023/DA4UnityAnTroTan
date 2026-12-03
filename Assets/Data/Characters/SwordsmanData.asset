@@ -1,0 +1,29 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 432bfc9de48589e4a809e9d7d350b9b4, type: 3}
+  m_Name: SwordsmanData
+  m_EditorClassIdentifier: Assembly-CSharp::Game.CharacterSystem.CharacterData
+  characterId: Swordsman
+  displayName: "Ki\u1ebfm S\u0129"
+  description: "C\u1eadn chi\u1ebfn b\u1eb1ng ki\u1ebfm, c\u00f3 th\u1ec3 tung s\u00f3ng ki\u1ebfm t\u1eeb xa."
+  icon: {fileID: 4723107735738678597, guid: 074cf2f5429f3b5468ef93da89433654, type: 3}
+  hudPortrait: {fileID: 21300000, guid: 85df515c23f29184f8f84258d06e28f7, type: 3}
+  level: 1
+  maxHealth: 100
+  maxMana: 50
+  moveSpeed: 8
+  baseDamage: 20
+  isUnlocked: 1
+  unlockCondition: 
+  basicAttackIcon: {fileID: 21300000, guid: b5b39ff52d054786b86e4263dc604dd9, type: 3}
+  skill1Icon: {fileID: 21300000, guid: dd72e94aaca548d4b46cb165386c98bd, type: 3}
+  skill2Icon: {fileID: 21300000, guid: b834eb74d3ea439eb7d6313164daeed8, type: 3}

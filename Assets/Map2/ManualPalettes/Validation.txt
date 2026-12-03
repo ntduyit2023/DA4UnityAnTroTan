@@ -1,0 +1,8 @@
+PASS: 148 PNG textures, PPU32, Point, no mipmap/compression, Grid1x1; valid palette settings and sprite references.
+Map2_01_Terrain: 42 tiles
+Map2_02_CaveWall: 16 tiles
+Map2_03_Objects: 68 tiles
+Map2_04_Animated: 7 tiles
+Map2_05_LargeStamps: 5 tiles
+Map2_06_Background: 8 tiles
+Map2_07_LavaBasalt: 1 tiles

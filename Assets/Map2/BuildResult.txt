@@ -1,0 +1,1 @@
+Map2 built: 3708 ground tiles, 256 one-way tiles; 5 zones, 4 checkpoints, 2 switches, 7 geysers.

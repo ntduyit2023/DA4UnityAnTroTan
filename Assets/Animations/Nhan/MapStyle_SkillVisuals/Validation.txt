@@ -1,0 +1,9 @@
+NormalArrow: PASS 8 visible frames, PPU32, fixed physics root.
+PoisonArrow: PASS 8 visible frames, PPU32, fixed physics root.
+MagicArrow: PASS 8 visible frames, PPU32, fixed physics root.
+MagicOrb: PASS 8 visible frames, PPU32, fixed physics root.
+Swordsman_Special1_FX: PASS 8 visible frames, PPU32, fixed physics root.
+Swordsman_Special2_FX: PASS 8 visible frames, PPU32, fixed physics root.
+Swordsman: PASS 1 casts / 7 reset clips; 8 FX frames; hidden before/end/other actions.
+Enchantress: PASS 2 casts / 18 reset clips; 8 FX frames; hidden before/end/other actions.
+Live visual children: Swordsman=True, Enchantress=True

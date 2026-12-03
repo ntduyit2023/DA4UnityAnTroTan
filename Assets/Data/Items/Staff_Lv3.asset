@@ -1,0 +1,31 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8424f70d668ebaf43bc20d21e82404ee, type: 3}
+  m_Name: Staff_Lv3
+  m_EditorClassIdentifier: Assembly-CSharp::Game.InventorySystem.ItemData
+  itemId: staff_lv3
+  itemName: "G\u1EADy T\u1ED1i Cao c\u1ea5p 3"
+  description: "M\xF4 t\u1EA3 item"
+  icon: {fileID: -8142006633809658328, guid: f08a6aec6d9b06446b11c529d16254fd, type: 3}
+  itemType: 1
+  equipSlot: 3
+  rarity: 4
+  requiredCharacter: Enchantress
+  isStackable: 0
+  maxStackSize: 99
+  bonusAttack: 85
+  bonusArmor: 0
+  bonusHealth: 0
+  bonusMoveSpeed: 0
+  healAmount: 0
+  itemLevel: 3
+  nextLevelItem: {fileID: 0}

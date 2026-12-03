@@ -1,0 +1,39 @@
+Swordsman | Swordsman_Idle -> Idle | 0.9000s | 0 events
+Swordsman | Swordsman_Run -> Run | 0.8333s | 0 events
+Swordsman | Swordsman_Dead -> Dead | 2.6000s | 0 events
+Swordsman | Swordsman_Attack1 -> Attack1 | 0.6833s | 0 events
+Swordsman | Swordsman_Hurt -> Hurt | 1.4000s | 0 events
+Swordsman | Swordsman_Jump -> Jump | 0.6667s | 0 events
+Swordsman | Swordsman_Special1 -> Special1 | 1.0833s | 0 events
+Swordsman | Swordsman_Special2 -> Special2 | 0.5167s | 0 events
+Swordsman replaced clips: 8
+Enchantress | Enchantress_Jump -> Jump | 0.7500s | 0 events
+Enchantress | Idle -> Idle | 0.5833s | 0 events
+Enchantress | Attack1 -> Attack1 | 0.5000s | 1 events
+Enchantress | Enchantress_Run -> Run | 1.0333s | 0 events
+Enchantress | Enchantress_Hurt -> Hurt | 0.8333s | 0 events
+Enchantress | Run -> Run | 0.6667s | 0 events
+Enchantress | Attack3 -> Attack1 | 0.5000s | 1 events
+Enchantress | Enchantress_Attack1 -> Attack1 | 1.0167s | 0 events
+Enchantress | Skill - Lighting -> Special2 | 0.2500s | 1 events
+Enchantress | Death -> Dead | 1.0000s | 1 events
+Enchantress | Skill - Fire Blade -> Special1 | 0.8333s | 2 events
+Enchantress | Attack2 -> Attack1 | 0.4167s | 1 events
+Enchantress | Enchantress_Special1 -> Special1 | 0.5833s | 0 events
+Enchantress | Hurt -> Hurt | 0.3333s | 1 events
+Enchantress | Enchantress_Special2 -> Special2 | 3.0500s | 0 events
+Enchantress | Enchantress_Charge -> Special1 | 1.4500s | 0 events
+Enchantress | Enchantress_Idle -> Idle | 0.5833s | 0 events
+Enchantress | Jump -> Jump | 0.4167s | 0 events
+Enchantress | Enchantress_Special3 -> Special2 | 5.0000s | 0 events
+Enchantress | Enchantress_Dead -> Dead | 0.9167s | 0 events
+Enchantress replaced clips: 20
+Archer | Archer_Hurt -> Hurt | 0.6667s | 0 events
+Archer | Archer_Run -> Run | 0.9167s | 0 events
+Archer | Archer_Special 2 -> Special2 | 0.6500s | 0 events
+Archer | Archer_Special 1 -> Special1 | 0.9833s | 0 events
+Archer | Archer_Attack1 -> Attack1 | 0.6667s | 0 events
+Archer | Archer_Idle -> Idle | 0.5500s | 0 events
+Archer | Archer_Dead -> Dead | 0.9667s | 0 events
+Archer | Archer_Jump -> Jump | 0.9167s | 0 events
+Archer replaced clips: 8

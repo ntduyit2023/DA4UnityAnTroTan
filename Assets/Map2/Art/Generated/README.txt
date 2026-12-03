@@ -1,0 +1,1 @@
+Deterministic 32x32 placeholder lava and basalt created by Map2LevelBuilder. No external download. Replace with licensed production art if desired.

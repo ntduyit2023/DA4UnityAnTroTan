@@ -1,0 +1,33 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 13b75c95f34a00d4e8c04f76b73312e6, type: 3}
+  m_Name: Objects_Animated/Mushroom_Key
+  m_EditorClassIdentifier: Unity.2D.Tilemap.Extras::UnityEngine.Tilemaps.AnimatedTile
+  m_AnimatedSprites:
+  - {fileID: -5113473294884267922, guid: 6e746646b8df6b3488e7dfd67050c998, type: 3}
+  - {fileID: 3824335632003758489, guid: 6e746646b8df6b3488e7dfd67050c998, type: 3}
+  - {fileID: 9054898864562055837, guid: 6e746646b8df6b3488e7dfd67050c998, type: 3}
+  - {fileID: 8678222078702432180, guid: 6e746646b8df6b3488e7dfd67050c998, type: 3}
+  - {fileID: -2522338312037424606, guid: 6e746646b8df6b3488e7dfd67050c998, type: 3}
+  - {fileID: 5643056239838368279, guid: 6e746646b8df6b3488e7dfd67050c998, type: 3}
+  - {fileID: -5467024125630772551, guid: 6e746646b8df6b3488e7dfd67050c998, type: 3}
+  - {fileID: -158385887162417116, guid: 6e746646b8df6b3488e7dfd67050c998, type: 3}
+  - {fileID: -8878530221887368689, guid: 6e746646b8df6b3488e7dfd67050c998, type: 3}
+  - {fileID: -5959323172067358946, guid: 6e746646b8df6b3488e7dfd67050c998, type: 3}
+  - {fileID: 1465600851664563051, guid: 6e746646b8df6b3488e7dfd67050c998, type: 3}
+  - {fileID: 4757679689132107872, guid: 6e746646b8df6b3488e7dfd67050c998, type: 3}
+  m_MinSpeed: 1
+  m_MaxSpeed: 1
+  m_AnimationStartTime: 0
+  m_AnimationStartFrame: 0
+  m_TileColliderType: 0
+  m_TileAnimationFlags: 0

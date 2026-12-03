@@ -1,0 +1,29 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 432bfc9de48589e4a809e9d7d350b9b4, type: 3}
+  m_Name: ArcherData
+  m_EditorClassIdentifier: Assembly-CSharp::Game.CharacterSystem.CharacterData
+  characterId: Archer
+  displayName: "Cung Th\u1ee7"
+  description: "\u0110\u00e1nh t\u1eeb xa b\u1eb1ng t\u00ean \u0111\u1ed9c v\u00e0 t\u00ean s\u00e9t."
+  icon: {fileID: -6188768998144020764, guid: 934099a117d298e4faf9541567a60911, type: 3}
+  hudPortrait: {fileID: 21300000, guid: 2f05515a587d1ed4cb94f6ab3120889b, type: 3}
+  level: 1
+  maxHealth: 100
+  maxMana: 50
+  moveSpeed: 8
+  baseDamage: 20
+  isUnlocked: 1
+  unlockCondition: 
+  basicAttackIcon: {fileID: 21300000, guid: 95cb84040a8042fd89f65385eb5b743d, type: 3}
+  skill1Icon: {fileID: 21300000, guid: 2d2ac330d97b40919c4993b1818fcf6a, type: 3}
+  skill2Icon: {fileID: 21300000, guid: 10dd96be2e5d4385b08ce791c5286676, type: 3}

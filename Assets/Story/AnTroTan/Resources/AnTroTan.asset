@@ -1,0 +1,26 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6c8df68da5564364ab35db1c257e9e55, type: 3}
+  m_Name: AnTroTan
+  m_EditorClassIdentifier: Assembly-CSharp::GameDHN.Story.AnTroTanAssets
+  font: {fileID: 11400000, guid: 56941226fb38cab45a1e92b80d9d3c3c, type: 2}
+  elder: {fileID: 21300000, guid: e96da92351332164194ec3c05676ad60, type: 3}
+  smith: {fileID: 21300000, guid: 601fbff857d7ac44c98026791af9f07a, type: 3}
+  seal: {fileID: 21300000, guid: 396bfbd72be2fb846816d652728e0ded, type: 3}
+  forge: {fileID: 21300000, guid: f5378aa03a1e96246869532aa949de81, type: 3}
+  bellScene: {fileID: 21300000, guid: db82309c0f72b70488ef121a80994fe0, type: 3}
+  chest: {fileID: -5281422124547630143, guid: f57a8e4c2c6b5524c94a9ead122f623a, type: 3}
+  lobby: {fileID: 21300000, guid: 60cb8c5da21f5f6468780cd584baec0e, type: 3}
+  crossing: {fileID: 21300000, guid: d200b97e30dff78408a617fbce3cd9ae, type: 3}
+  bell: {fileID: 8300000, guid: 5ec151a43feb16c46aafe5d6c40b3679, type: 3}
+  crack: {fileID: 8300000, guid: a83e369fbcf26464da68d2fa0d7f9378, type: 3}
+  furnace: {fileID: 8300000, guid: 2b1159902209c4d4bb11098356965126, type: 3}

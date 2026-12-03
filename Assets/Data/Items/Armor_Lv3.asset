@@ -1,0 +1,31 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8424f70d668ebaf43bc20d21e82404ee, type: 3}
+  m_Name: Armor_Lv3
+  m_EditorClassIdentifier: Assembly-CSharp::Game.InventorySystem.ItemData
+  itemId: armor_lv3
+  itemName: "\xC1o Gi\xE1p c\u1ea5p 3"
+  description: "M\xF4 t\u1EA3 item"
+  icon: {fileID: 2604562405541872940, guid: 825757feec3613c4d85565d8c122faf3, type: 3}
+  itemType: 2
+  equipSlot: 2
+  rarity: 4
+  requiredCharacter: 
+  isStackable: 0
+  maxStackSize: 99
+  bonusAttack: 0
+  bonusArmor: 45
+  bonusHealth: 120
+  bonusMoveSpeed: 0
+  healAmount: 0
+  itemLevel: 3
+  nextLevelItem: {fileID: 0}

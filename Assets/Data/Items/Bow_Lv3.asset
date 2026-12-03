@@ -1,0 +1,31 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8424f70d668ebaf43bc20d21e82404ee, type: 3}
+  m_Name: Bow_Lv3
+  m_EditorClassIdentifier: Assembly-CSharp::Game.InventorySystem.ItemData
+  itemId: bow_lv3
+  itemName: "Cung Th\u1EA7n c\u1ea5p 3"
+  description: "M\xF4 t\u1EA3 item"
+  icon: {fileID: 9182138053154307111, guid: 29b41b71f4929684ab9fafa2f5e82c00, type: 3}
+  itemType: 1
+  equipSlot: 3
+  rarity: 4
+  requiredCharacter: Archer
+  isStackable: 0
+  maxStackSize: 99
+  bonusAttack: 60
+  bonusArmor: 0
+  bonusHealth: 0
+  bonusMoveSpeed: 0
+  healAmount: 0
+  itemLevel: 3
+  nextLevelItem: {fileID: 0}

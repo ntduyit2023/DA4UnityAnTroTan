@@ -1,0 +1,1268 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sơ Đồ Kỹ Năng Nhân Vật - Mockup Tách Nền (Chroma Key)</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;900&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            user-select: none;
+            font-family: 'Rajdhani', sans-serif;
+        }
+
+        /* BODY DEFAULT: Chroma Key Green Screen để cực kỳ dễ tách nền */
+        body {
+            background-color: #00ff00; /* Green Screen mặc định */
+            color: #e2e8f0;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 15px;
+            transition: background-color 0.2s ease;
+        }
+
+        /* THANH ĐIỀU KHIỂN CHỌN MÀU NỀN TÁCH NỀN (CHROMA TOOLBAR) */
+        .chroma-toolbar {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: rgba(15, 23, 42, 0.95);
+            border: 1px solid #475569;
+            padding: 6px 16px;
+            border-radius: 30px;
+            margin-bottom: 12px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+            z-index: 100;
+        }
+
+        .chroma-toolbar span {
+            font-size: 12px;
+            font-weight: 700;
+            color: #cbd5e1;
+            letter-spacing: 0.5px;
+        }
+
+        .chroma-btn {
+            border: none;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .chroma-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 10px rgba(255, 255, 255, 0.4);
+        }
+
+        .btn-green   { background: #00ff00; color: #000; border: 2px solid #fff; }
+        .btn-magenta { background: #ff00ff; color: #fff; }
+        .btn-blue    { background: #0000ff; color: #fff; }
+        .btn-black   { background: #000000; color: #fff; border: 1px solid #555; }
+        .btn-white   { background: #ffffff; color: #000; }
+        .btn-dark    { background: #0b0f19; color: #38bdf8; border: 1px solid #38bdf8; }
+
+        /* Unity Canvas Simulation Container */
+        .canvas-container {
+            width: 1720px;
+            height: 940px;
+            background: linear-gradient(135deg, rgba(15, 23, 42, 0.98) 0%, rgba(10, 15, 29, 0.96) 50%, rgba(2, 6, 23, 0.99) 100%);
+            border: 2px solid #334155;
+            border-radius: 16px;
+            box-shadow: 0 30px 70px -15px rgba(0, 0, 0, 0.95);
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.2s;
+        }
+
+        /* Top Header */
+        .header {
+            height: 86px;
+            background: linear-gradient(180deg, rgba(30, 41, 59, 0.9) 0%, rgba(15, 23, 42, 0.85) 100%);
+            border-bottom: 2px solid #3b82f6;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 35px;
+            z-index: 10;
+            position: relative;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+        }
+
+        .header::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 20%;
+            right: 20%;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #38bdf8, #eab308, #38bdf8, transparent);
+            box-shadow: 0 0 12px #38bdf8;
+        }
+
+        .char-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .char-avatar-slot {
+            width: 58px;
+            height: 58px;
+            border: 2px dashed #38bdf8;
+            border-radius: 12px;
+            background: rgba(15, 23, 42, 0.8);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            box-shadow: 0 0 15px rgba(56, 189, 248, 0.3);
+            font-size: 10px;
+            color: #38bdf8;
+            font-weight: 700;
+            text-align: center;
+            line-height: 1.2;
+        }
+
+        .char-title h2 {
+            font-family: 'Cinzel', serif;
+            font-size: 19px;
+            color: #38bdf8;
+            letter-spacing: 1.5px;
+            font-weight: 700;
+        }
+        .char-title span {
+            font-size: 13px;
+            color: #94a3b8;
+            letter-spacing: 0.5px;
+        }
+
+        .main-title {
+            text-align: center;
+        }
+        .main-title h1 {
+            font-family: 'Cinzel', serif;
+            font-size: 26px;
+            letter-spacing: 3px;
+            color: #f8fafc;
+            text-shadow: 0 0 20px rgba(56, 189, 248, 0.6), 0 2px 4px rgba(0,0,0,0.8);
+            font-weight: 900;
+        }
+        .main-title span {
+            font-size: 11px;
+            color: #94a3b8;
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            display: block;
+            margin-top: 2px;
+        }
+
+        .currency-box {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            background: linear-gradient(135deg, rgba(30, 41, 59, 0.9) 0%, rgba(15, 23, 42, 0.95) 100%);
+            padding: 8px 20px;
+            border-radius: 10px;
+            border: 1px solid #eab308;
+            box-shadow: 0 0 15px rgba(234, 179, 8, 0.3);
+        }
+
+        .key-icon {
+            font-size: 24px;
+            filter: drop-shadow(0 0 6px #eab308);
+        }
+
+        .key-text {
+            display: flex;
+            flex-direction: column;
+        }
+        .key-text .label {
+            font-size: 11px;
+            color: #fbbf24;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+        .key-text .amount {
+            font-family: 'Cinzel', serif;
+            font-size: 18px;
+            font-weight: bold;
+            color: #ffffff;
+            letter-spacing: 1px;
+        }
+
+        /* Main Workspace: 3 Branches + Detail Panel */
+        .workspace {
+            flex: 1;
+            display: grid;
+            grid-template-columns: 1fr 345px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* 3 Branches Container */
+        .branches-container {
+            display: grid;
+            grid-template-columns: 1.62fr 1fr 1fr;
+            padding: 14px 18px;
+            gap: 16px;
+            position: relative;
+            overflow-y: auto;
+        }
+
+        .branch-column {
+            background: rgba(15, 23, 42, 0.55);
+            border-radius: 12px;
+            border: 1px solid #334155;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 12px 10px;
+            position: relative;
+        }
+
+        /* Branch Headers */
+        .branch-header {
+            width: 100%;
+            text-align: center;
+            padding: 9px 0;
+            margin-bottom: 12px;
+            border-radius: 8px;
+            font-family: 'Cinzel', serif;
+            font-weight: 700;
+            font-size: 14px;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            position: relative;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+        }
+
+        .branch-elemental .branch-header {
+            background: linear-gradient(90deg, rgba(6, 182, 212, 0.25) 0%, rgba(59, 130, 246, 0.35) 50%, rgba(6, 182, 212, 0.25) 100%);
+            border: 1px solid #06b6d4;
+            color: #67e8f9;
+            text-shadow: 0 0 10px rgba(6, 182, 212, 0.5);
+        }
+
+        .branch-combat .branch-header {
+            background: linear-gradient(90deg, rgba(239, 68, 68, 0.25) 0%, rgba(249, 115, 22, 0.35) 50%, rgba(239, 68, 68, 0.25) 100%);
+            border: 1px solid #ef4444;
+            color: #fca5a5;
+            text-shadow: 0 0 10px rgba(239, 68, 68, 0.5);
+        }
+
+        .branch-survival .branch-header {
+            background: linear-gradient(90deg, rgba(34, 197, 94, 0.25) 0%, rgba(16, 185, 129, 0.35) 50%, rgba(34, 197, 94, 0.25) 100%);
+            border: 1px solid #22c55e;
+            color: #86efac;
+            text-shadow: 0 0 10px rgba(34, 197, 94, 0.5);
+        }
+
+        /* Elemental Rule Banner */
+        .elemental-rule-bar {
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: linear-gradient(90deg, rgba(8, 47, 73, 0.6) 0%, rgba(15, 23, 42, 0.9) 50%, rgba(88, 28, 135, 0.4) 100%);
+            border: 1px solid rgba(56, 189, 248, 0.4);
+            border-radius: 8px;
+            padding: 6px 12px;
+            margin-bottom: 12px;
+            font-size: 11.5px;
+            color: #7dd3fc;
+        }
+
+        .btn-reset-element {
+            background: linear-gradient(180deg, #334155 0%, #1e293b 100%);
+            color: #f1f5f9;
+            border: 1px solid #64748b;
+            padding: 4px 10px;
+            border-radius: 6px;
+            font-size: 10.5px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+        .btn-reset-element:hover {
+            background: linear-gradient(180deg, #0284c7 0%, #0369a1 100%);
+            color: #ffffff;
+            border-color: #38bdf8;
+            box-shadow: 0 0 10px rgba(56, 189, 248, 0.5);
+        }
+
+        /* 4 Elemental Columns Grid */
+        .elemental-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+            width: 100%;
+            height: 100%;
+        }
+
+        /* Sub-Branch Column Card */
+        .elem-sub-branch {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            border-radius: 12px;
+            padding: 10px 6px;
+            position: relative;
+            transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+            overflow: hidden;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+        }
+
+        .elem-ice {
+            background: linear-gradient(180deg, rgba(8, 47, 73, 0.45) 0%, rgba(15, 23, 42, 0.85) 60%, rgba(2, 6, 23, 0.95) 100%);
+            border: 1.5px solid rgba(56, 189, 248, 0.35);
+        }
+        .elem-fire {
+            background: linear-gradient(180deg, rgba(69, 10, 10, 0.45) 0%, rgba(15, 23, 42, 0.85) 60%, rgba(2, 6, 23, 0.95) 100%);
+            border: 1.5px solid rgba(239, 68, 68, 0.35);
+        }
+        .elem-light {
+            background: linear-gradient(180deg, rgba(59, 7, 100, 0.45) 0%, rgba(15, 23, 42, 0.85) 60%, rgba(2, 6, 23, 0.95) 100%);
+            border: 1.5px solid rgba(234, 179, 8, 0.35);
+        }
+        .elem-poison {
+            background: linear-gradient(180deg, rgba(6, 78, 59, 0.45) 0%, rgba(15, 23, 42, 0.85) 60%, rgba(2, 6, 23, 0.95) 100%);
+            border: 1.5px solid rgba(34, 197, 94, 0.35);
+        }
+
+        .elem-col-title {
+            font-family: 'Cinzel', serif;
+            font-size: 11.5px;
+            font-weight: 700;
+            margin-bottom: 12px;
+            text-align: center;
+            width: 100%;
+            padding: 5px 0;
+            border-radius: 6px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .elem-ice .elem-col-title {
+            background: linear-gradient(90deg, transparent, rgba(56, 189, 248, 0.2), transparent);
+            color: #7dd3fc;
+            border-bottom: 1px solid rgba(56, 189, 248, 0.4);
+            text-shadow: 0 0 8px #38bdf8;
+        }
+        .elem-fire .elem-col-title {
+            background: linear-gradient(90deg, transparent, rgba(239, 68, 68, 0.2), transparent);
+            color: #fca5a5;
+            border-bottom: 1px solid rgba(239, 68, 68, 0.4);
+            text-shadow: 0 0 8px #ef4444;
+        }
+        .elem-light .elem-col-title {
+            background: linear-gradient(90deg, transparent, rgba(234, 179, 8, 0.2), transparent);
+            color: #fde047;
+            border-bottom: 1px solid rgba(234, 179, 8, 0.4);
+            text-shadow: 0 0 8px #facc15;
+        }
+        .elem-poison .elem-col-title {
+            background: linear-gradient(90deg, transparent, rgba(34, 197, 94, 0.2), transparent);
+            color: #86efac;
+            border-bottom: 1px solid rgba(34, 197, 94, 0.4);
+            text-shadow: 0 0 8px #22c55e;
+        }
+
+        /* Active Elemental Aura */
+        .elem-sub-branch.branch-active {
+            border-width: 2px;
+            box-shadow: 0 0 30px rgba(56, 189, 248, 0.5), inset 0 0 20px rgba(56, 189, 248, 0.2);
+        }
+
+        /* Lock Overlay */
+        .elem-sub-branch.branch-locked {
+            opacity: 0.35;
+            filter: grayscale(0.9);
+            border-color: #475569;
+        }
+        .sub-branch-lock-overlay {
+            display: none;
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(8, 12, 22, 0.75);
+            backdrop-filter: blur(5px);
+            border-radius: 12px;
+            z-index: 25;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: #ef4444;
+            text-align: center;
+            padding: 10px;
+        }
+        .sub-branch-lock-overlay .lock-chains { font-size: 26px; margin-bottom: 6px; }
+        .sub-branch-lock-overlay .lock-title { font-family: 'Cinzel', serif; font-size: 13px; font-weight: 800; color: #f87171; letter-spacing: 1.5px; }
+        .sub-branch-lock-overlay .lock-sub { font-size: 10px; color: #94a3b8; margin-top: 4px; }
+        .elem-sub-branch.branch-locked .sub-branch-lock-overlay { display: flex; }
+
+        /* Conduits */
+        .conduit-line { width: 3px; height: 18px; margin: 0 auto; border-radius: 2px; }
+        .elem-ice .conduit-line { background: linear-gradient(180deg, #38bdf8, #0284c7); box-shadow: 0 0 10px #38bdf8; }
+        .elem-fire .conduit-line { background: linear-gradient(180deg, #fb923c, #dc2626); box-shadow: 0 0 10px #ef4444; }
+        .elem-light .conduit-line { background: linear-gradient(180deg, #fde047, #ca8a04); box-shadow: 0 0 10px #facc15; }
+        .elem-poison .conduit-line { background: linear-gradient(180deg, #4ade80, #059669); box-shadow: 0 0 10px #22c55e; }
+
+        .connector-line { width: 2px; height: 16px; background: linear-gradient(180deg, #64748b, #334155); margin: -10px auto 4px auto; }
+
+        .tier-row {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            margin-bottom: 14px;
+            width: 100%;
+            position: relative;
+        }
+
+        /* ========================================================
+           ✨ EMPTY NODE SOCKET (BỎ HÌNH RA, ĐỂ TRỐNG ĐỂ KÉO SPRITE)
+           ======================================================== */
+        .skill-node {
+            width: 88px;
+            height: 94px;
+            background: linear-gradient(145deg, #1e293b 0%, #0f172a 100%);
+            border: 2px solid #475569;
+            border-radius: 10px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: space-between;
+            padding: 6px 4px;
+            cursor: pointer;
+            transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.4);
+        }
+
+        .branch-combat .skill-node,
+        .branch-survival .skill-node {
+            width: 98px;
+            height: 96px;
+            padding: 6px 5px;
+        }
+
+        .skill-node:hover {
+            transform: translateY(-3px) scale(1.03);
+            box-shadow: 0 8px 18px rgba(0, 0, 0, 0.6);
+        }
+
+        .elem-ice .skill-node:hover { border-color: #38bdf8; box-shadow: 0 0 14px rgba(56, 189, 248, 0.6); }
+        .elem-fire .skill-node:hover { border-color: #ef4444; box-shadow: 0 0 14px rgba(239, 68, 68, 0.6); }
+        .elem-light .skill-node:hover { border-color: #facc15; box-shadow: 0 0 14px rgba(250, 204, 21, 0.6); }
+        .elem-poison .skill-node:hover { border-color: #22c55e; box-shadow: 0 0 14px rgba(34, 197, 94, 0.6); }
+
+        .branch-combat .skill-node:hover { border-color: #ef4444; box-shadow: 0 0 14px rgba(239, 68, 68, 0.6); }
+        .branch-survival .skill-node:hover { border-color: #22c55e; box-shadow: 0 0 14px rgba(34, 197, 94, 0.6); }
+
+        .skill-node.selected {
+            border-color: #f59e0b !important;
+            box-shadow: 0 0 20px rgba(245, 158, 11, 0.85) !important;
+            background: linear-gradient(145deg, #2d3b55 0%, #1e293b 100%) !important;
+            transform: translateY(-2px);
+        }
+
+        /* KHUNG TRỐNG RỖNG CHUẨN ĐỂ KÉO SPRITE VÀO SAU NÀY */
+        .node-empty-socket {
+            width: 44px;
+            height: 44px;
+            border: 1.5px dashed rgba(148, 163, 184, 0.5);
+            border-radius: 8px;
+            background: rgba(15, 23, 42, 0.7);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            font-size: 8px;
+            color: #94a3b8;
+            font-weight: 700;
+            text-align: center;
+            line-height: 1.1;
+            transition: all 0.2s;
+        }
+
+        .branch-combat .node-empty-socket,
+        .branch-survival .node-empty-socket {
+            width: 48px;
+            height: 48px;
+        }
+
+        .skill-node:hover .node-empty-socket {
+            border-color: #ffffff;
+            color: #ffffff;
+            background: rgba(30, 41, 59, 0.8);
+        }
+
+        .node-name {
+            font-size: 10.5px;
+            font-weight: 700;
+            color: #f1f5f9;
+            text-align: center;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            width: 100%;
+            letter-spacing: 0.3px;
+        }
+
+        .node-level {
+            font-size: 9.5px;
+            color: #38bdf8;
+            background: rgba(15, 23, 42, 0.9);
+            padding: 1px 6px;
+            border-radius: 4px;
+            border: 1px solid #334155;
+            font-weight: 700;
+        }
+
+        /* Ultimate Empty Node */
+        .skill-node.ultimate {
+            width: 92px;
+            height: 100px;
+            border: 2px solid #eab308;
+            background: radial-gradient(circle at 50% 20%, #453416 0%, #1e293b 80%);
+            box-shadow: 0 0 16px rgba(234, 179, 8, 0.4);
+        }
+        .branch-combat .skill-node.ultimate,
+        .branch-survival .skill-node.ultimate {
+            width: 118px;
+            height: 106px;
+        }
+        .skill-node.ultimate .node-empty-socket {
+            width: 48px;
+            height: 48px;
+            border-color: #fbbf24;
+            color: #fde047;
+            background: rgba(45, 38, 22, 0.6);
+        }
+        .skill-node.ultimate .node-name {
+            color: #fde047;
+            font-weight: 800;
+            font-size: 10.5px;
+        }
+
+        /* ========================================================
+           ✨ DETAIL PANEL (RIGHT SIDE)
+           ======================================================== */
+        .detail-panel {
+            background: linear-gradient(180deg, rgba(15, 23, 42, 0.98) 0%, rgba(10, 15, 29, 0.95) 100%);
+            border-left: 2px solid #334155;
+            display: flex;
+            flex-direction: column;
+            padding: 22px 20px;
+            justify-content: space-between;
+            box-shadow: -10px 0 25px rgba(0,0,0,0.5);
+        }
+
+        .detail-header {
+            border-bottom: 1px solid #334155;
+            padding-bottom: 15px;
+            text-align: center;
+        }
+        .detail-header h3 {
+            font-family: 'Cinzel', serif;
+            font-size: 13.5px;
+            color: #94a3b8;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 10px;
+        }
+
+        .preview-slot-large {
+            width: 82px;
+            height: 82px;
+            border: 2px dashed #38bdf8;
+            border-radius: 12px;
+            margin: 0 auto 12px auto;
+            background: radial-gradient(circle, #1e293b 0%, #0f172a 100%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 0 20px rgba(56, 189, 248, 0.3);
+            color: #38bdf8;
+            font-size: 11px;
+            font-weight: 700;
+            text-align: center;
+        }
+
+        .detail-name {
+            font-family: 'Cinzel', serif;
+            font-size: 18px;
+            font-weight: 800;
+            color: #f8fafc;
+            margin-bottom: 4px;
+            letter-spacing: 0.5px;
+        }
+
+        .detail-type {
+            font-size: 12px;
+            color: #06b6d4;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .detail-body {
+            flex: 1;
+            padding: 14px 0;
+            display: flex;
+            flex-direction: column;
+            gap: 11px;
+            font-size: 13px;
+        }
+
+        .info-row {
+            background: rgba(30, 41, 59, 0.45);
+            padding: 9px 12px;
+            border-radius: 8px;
+            border: 1px solid rgba(51, 65, 85, 0.7);
+        }
+        .info-row .info-title {
+            color: #94a3b8;
+            font-size: 10.5px;
+            margin-bottom: 4px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        .info-row .info-desc {
+            color: #e2e8f0;
+            line-height: 1.45;
+            font-size: 13px;
+        }
+
+        .detail-footer {
+            border-top: 1px solid #334155;
+            padding-top: 15px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .cost-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 13px;
+            color: #cbd5e1;
+        }
+        .cost-value {
+            color: #fbbf24;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 14px;
+        }
+
+        .btn-upgrade {
+            background: linear-gradient(180deg, #eab308 0%, #ca8a04 100%);
+            border: 1px solid #fde047;
+            color: #0f172a;
+            font-family: 'Cinzel', serif;
+            font-size: 14.5px;
+            font-weight: 900;
+            padding: 13px;
+            border-radius: 8px;
+            cursor: pointer;
+            letter-spacing: 1.5px;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(234, 179, 8, 0.4);
+            transition: all 0.2s;
+        }
+        .btn-upgrade:hover {
+            background: linear-gradient(180deg, #facc15 0%, #eab308 100%);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(234, 179, 8, 0.6);
+        }
+
+        .btn-upgrade.btn-disabled {
+            background: #334155;
+            border-color: #475569;
+            color: #94a3b8;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- THANH CHUYỂN MÀU NỀN TÁCH NỀN (CHROMA KEY SELECTOR) -->
+    <div class="chroma-toolbar">
+        <span>🎨 MÀU NỀN ĐỂ TÁCH (CHROMA KEY):</span>
+        <button class="chroma-btn btn-green" onclick="setBgColor('#00ff00')">🟢 Green Screen</button>
+        <button class="chroma-btn btn-magenta" onclick="setBgColor('#ff00ff')">🟣 Magenta</button>
+        <button class="chroma-btn btn-blue" onclick="setBgColor('#0000ff')">🔵 Blue Screen</button>
+        <button class="chroma-btn btn-black" onclick="setBgColor('#000000')">⚫ Pure Black</button>
+        <button class="chroma-btn btn-white" onclick="setBgColor('#ffffff')">⚪ White</button>
+        <button class="chroma-btn btn-dark" onclick="setBgColor('#050811')">🌌 Dark Game</button>
+    </div>
+
+    <div class="canvas-container" id="canvasContainer">
+        <!-- Top Header -->
+        <header class="header">
+            <div class="char-info">
+                <div class="char-avatar-slot">
+                    <span>ICON</span>
+                    <span>NV</span>
+                </div>
+                <div class="char-title">
+                    <h2>CUNG THỦ (ARCHER)</h2>
+                    <span>Nhân vật đang chọn</span>
+                </div>
+            </div>
+
+            <div class="main-title">
+                <h1>SƠ ĐỒ KỸ NĂNG NHÂN VẬT</h1>
+                <span>Skill Tree System — Game DHN</span>
+            </div>
+
+            <div class="currency-box">
+                <div class="key-icon">🗝️</div>
+                <div class="key-text">
+                    <span class="label">SỐ LƯỢNG CHÌA KHÓA</span>
+                    <span class="amount">15 / 50</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Workspace: 3 Branches + Detail Panel -->
+        <div class="workspace">
+            <div class="branches-container">
+
+                <!-- ==================== NHÁNH 1: NGUYÊN TỐ (NODE ĐỂ TRỐNG) ==================== -->
+                <div class="branch-column branch-elemental">
+                    <div class="branch-header">🌊 NHÁNH NGUYÊN TỐ (CHỌN 1 HỆ DUY NHẤT)</div>
+
+                    <!-- Rule Bar Banner -->
+                    <div class="elemental-rule-bar">
+                        <span>⚡ <strong>CHỌN 1 TRONG 4 HỆ</strong> (Nâng cấp hệ nào sẽ PHONG ẤN 3 hệ còn lại)</span>
+                        <button class="btn-reset-element" onclick="resetElementalChoice()">🔄 Đổi hệ nguyên tố</button>
+                    </div>
+
+                    <!-- 4 Elemental Columns Grid with Empty Sockets -->
+                    <div class="elemental-grid">
+
+                        <!-- ========== CỘT 1: HỆ BĂNG ========== -->
+                        <div class="elem-sub-branch elem-ice" id="branch-ice">
+                            <div class="sub-branch-lock-overlay">
+                                <div class="lock-chains">⛓️ 🔒 ⛓️</div>
+                                <div class="lock-title">PHONG ẤN BĂNG</div>
+                                <div class="lock-sub">Đã chọn chuyên tu nguyên tố khác</div>
+                            </div>
+                            <div class="elem-col-title">🧊 HỆ BĂNG</div>
+
+                            <!-- Tier 1: Khai Mở Băng -->
+                            <div class="skill-node selected" id="node-ice-1" onclick="selectElementalNode('ice', 'Khai Mở Băng Hàn', 'Nguyên Tố Băng', 'Mũi tên mang hàn khí, tạo hiệu ứng Băng dính lên quái khi trúng đòn và làm chậm 30% tốc chạy trong 3s.', '0/1', '1 Chìa khóa', 1)">
+                                <div class="node-empty-socket"><span>[KÉO SPRITE]</span></div>
+                                <div class="node-name">Khai Mở Băng</div>
+                                <div class="node-level">0/1</div>
+                            </div>
+
+                            <div class="conduit-line"></div>
+
+                            <!-- Tier 2: Mũi Tên Băng -->
+                            <div class="skill-node" id="node-ice-2" onclick="selectElementalNode('ice', 'Mũi Tên Băng', 'Bị Động', 'Tăng 15% sát thương tên băng và kéo dài hiệu ứng dính thêm 1.5s trên quái.', '0/3', '2 Chìa khóa', 2)">
+                                <div class="node-empty-socket"><span>[SPRITE]</span></div>
+                                <div class="node-name">Mũi Tên Băng</div>
+                                <div class="node-level">0/3</div>
+                            </div>
+
+                            <div class="conduit-line"></div>
+
+                            <!-- Tier 3: Hàn Băng Nổ -->
+                            <div class="skill-node" id="node-ice-3" onclick="selectElementalNode('ice', 'Hàn Băng Nổ', 'Cơ Chế Băng', 'Quái dính băng khi chết sẽ phát nổ hàn khí, đóng băng quái xung quanh 1.5s.', '0/1', '4 Chìa khóa', 3)">
+                                <div class="node-empty-socket"><span>[SPRITE]</span></div>
+                                <div class="node-name">Hàn Băng Nổ</div>
+                                <div class="node-level">0/1</div>
+                            </div>
+
+                            <div class="conduit-line"></div>
+
+                            <!-- Tier 4: Ultimate Băng Hà Vĩnh Cửu -->
+                            <div class="skill-node ultimate" id="node-ice-4" onclick="selectElementalNode('ice', 'BĂNG HÀ VĨNH CỬU', 'Tuyệt Kỹ Băng', 'Triệu hồi bão băng cực đại, đóng băng toàn bộ quái vật trên màn hình 2s và gây gấp đôi sát thương.', '0/1', '10 Chìa khóa', 4)">
+                                <div class="node-empty-socket"><span>[ULTI]</span></div>
+                                <div class="node-name">BĂNG HÀ</div>
+                                <div class="node-level">0/1</div>
+                            </div>
+                        </div>
+
+                        <!-- ========== CỘT 2: HỆ LỬA ========== -->
+                        <div class="elem-sub-branch elem-fire" id="branch-fire">
+                            <div class="sub-branch-lock-overlay">
+                                <div class="lock-chains">⛓️ 🔒 ⛓️</div>
+                                <div class="lock-title">PHONG ẤN LỬA</div>
+                                <div class="lock-sub">Đã chọn chuyên tu nguyên tố khác</div>
+                            </div>
+                            <div class="elem-col-title">🔥 HỆ LỬA</div>
+
+                            <!-- Tier 1: Khai Mở Hỏa Diễm -->
+                            <div class="skill-node" id="node-fire-1" onclick="selectElementalNode('fire', 'Khai Mở Hỏa Diễm', 'Nguyên Tố Lửa', 'Mũi tên bốc cháy, dính lửa thiêu đốt quái gây sát thương chuẩn liên tục theo thời gian.', '0/1', '1 Chìa khóa', 1)">
+                                <div class="node-empty-socket"><span>[KÉO SPRITE]</span></div>
+                                <div class="node-name">Khai Mở Lửa</div>
+                                <div class="node-level">0/1</div>
+                            </div>
+
+                            <div class="conduit-line"></div>
+
+                            <!-- Tier 2: Mũi Tên Lửa -->
+                            <div class="skill-node" id="node-fire-2" onclick="selectElementalNode('fire', 'Mũi Tên Lửa', 'Bị Động', 'Tăng 25% sát thương thiêu đốt mỗi giây của hiệu ứng lửa dính trên thân quái.', '0/3', '2 Chìa khóa', 2)">
+                                <div class="node-empty-socket"><span>[SPRITE]</span></div>
+                                <div class="node-name">Mũi Tên Lửa</div>
+                                <div class="node-level">0/3</div>
+                            </div>
+
+                            <div class="conduit-line"></div>
+
+                            <!-- Tier 3: Hỏa Diễm Lan Tỏa (Bổ sung để đủ 4 node) -->
+                            <div class="skill-node" id="node-fire-3" onclick="selectElementalNode('fire', 'Hỏa Diễm Lan Tỏa', 'Cơ Chế Lửa', 'Quái bị cháy khi chết sẽ bốc nổ dung nham, lan truyền hiệu ứng thiêu đốt sang quái xung quanh trong phạm vi 4m.', '0/1', '4 Chìa khóa', 3)">
+                                <div class="node-empty-socket"><span>[SPRITE]</span></div>
+                                <div class="node-name">Hỏa Diễm Lan</div>
+                                <div class="node-level">0/1</div>
+                            </div>
+
+                            <div class="conduit-line"></div>
+
+                            <!-- Tier 4: Ultimate Hỏa Diệm Bộc Phá -->
+                            <div class="skill-node ultimate" id="node-fire-4" onclick="selectElementalNode('fire', 'HỎA DIỆM BỘC PHÁ', 'Tuyệt Kỹ Lửa', 'Kích hoạt phun trào dung nham cực đại, quái vật trong khu vực nhận sát thương thiêu đốt cực đại và phát nổ.', '0/1', '10 Chìa khóa', 4)">
+                                <div class="node-empty-socket"><span>[ULTI]</span></div>
+                                <div class="node-name">HỎA DIỆM</div>
+                                <div class="node-level">0/1</div>
+                            </div>
+                        </div>
+
+                        <!-- ========== CỘT 3: HỆ SẤM ========== -->
+                        <div class="elem-sub-branch elem-light" id="branch-light">
+                            <div class="sub-branch-lock-overlay">
+                                <div class="lock-chains">⛓️ 🔒 ⛓️</div>
+                                <div class="lock-title">PHONG ẤN SẤM</div>
+                                <div class="lock-sub">Đã chọn chuyên tu nguyên tố khác</div>
+                            </div>
+                            <div class="elem-col-title">⚡ HỆ SẤM</div>
+
+                            <!-- Tier 1: Khai Mở Lôi Điện -->
+                            <div class="skill-node" id="node-light-1" onclick="selectElementalNode('light', 'Khai Mở Lôi Điện', 'Nguyên Tố Sấm', 'Mũi tên tích điện, giật tia sét sang 2 quái lân cận khi trúng đích và gây tê liệt ngắn.', '0/1', '1 Chìa khóa', 1)">
+                                <div class="node-empty-socket"><span>[KÉO SPRITE]</span></div>
+                                <div class="node-name">Khai Mở Sấm</div>
+                                <div class="node-level">0/1</div>
+                            </div>
+
+                            <div class="conduit-line"></div>
+
+                            <!-- Tier 2: Cầu Lôi Quá Tải -->
+                            <div class="skill-node" id="node-light-2" onclick="selectElementalNode('light', 'Cầu Lôi Quá Tải', 'Bị Động', 'Tia sét giật lan thêm 2 mục tiêu phụ, tăng 20% sát thương lan truyền.', '0/3', '2 Chìa khóa', 2)">
+                                <div class="node-empty-socket"><span>[SPRITE]</span></div>
+                                <div class="node-name">Cầu Lôi</div>
+                                <div class="node-level">0/3</div>
+                            </div>
+
+                            <div class="conduit-line"></div>
+
+                            <!-- Tier 3: Bão Sấm Chớp -->
+                            <div class="skill-node" id="node-light-3" onclick="selectElementalNode('light', 'Bão Sấm Chớp', 'Cơ Chế Sấm', 'Quái trúng sét có 30% tỷ lệ bị choáng 0.6s, ngắt đòn đánh và làm rơi vũ khí.', '0/1', '4 Chìa khóa', 3)">
+                                <div class="node-empty-socket"><span>[SPRITE]</span></div>
+                                <div class="node-name">Bão Sấm</div>
+                                <div class="node-level">0/1</div>
+                            </div>
+
+                            <div class="conduit-line"></div>
+
+                            <!-- Tier 4: Ultimate Thiên Lôi Trừng Phạt -->
+                            <div class="skill-node ultimate" id="node-light-4" onclick="selectElementalNode('light', 'THIÊN LÔI TRỪNG PHẠT', 'Tuyệt Kỹ Sấm', 'Triệu hồi sấm sét từ thiên giới giáng bão sét liên hoàn xuống mọi quái vật, làm choáng 2s.', '0/1', '10 Chìa khóa', 4)">
+                                <div class="node-empty-socket"><span>[ULTI]</span></div>
+                                <div class="node-name">THIÊN LÔI</div>
+                                <div class="node-level">0/1</div>
+                            </div>
+                        </div>
+
+                        <!-- ========== CỘT 4: HỆ ĐỘC ========== -->
+                        <div class="elem-sub-branch elem-poison" id="branch-poison">
+                            <div class="sub-branch-lock-overlay">
+                                <div class="lock-chains">⛓️ 🔒 ⛓️</div>
+                                <div class="lock-title">PHONG ẤN ĐỘC</div>
+                                <div class="lock-sub">Đã chọn chuyên tu nguyên tố khác</div>
+                            </div>
+                            <div class="elem-col-title">🌿 HỆ ĐỘC</div>
+
+                            <!-- Tier 1: Khai Mở Kịch Độc -->
+                            <div class="skill-node" id="node-poison-1" onclick="selectElementalNode('poison', 'Khai Mở Kịch Độc', 'Nguyên Tố Độc', 'Mũi tên tẩm độc xà vương, làm quái suy yếu giảm 25% giáp và rút máu liên tục 5s.', '0/1', '1 Chìa khóa', 1)">
+                                <div class="node-empty-socket"><span>[KÉO SPRITE]</span></div>
+                                <div class="node-name">Khai Mở Độc</div>
+                                <div class="node-level">0/1</div>
+                            </div>
+
+                            <div class="conduit-line"></div>
+
+                            <!-- Tier 2: Acid Ăn Mòn -->
+                            <div class="skill-node" id="node-poison-2" onclick="selectElementalNode('poison', 'Acid Ăn Mòn', 'Bị Động', 'Tăng lượng giáp bị bào mòn từ 25% lên 45%, quái dính độc nhận thêm 20% sát thương đòn đánh.', '0/3', '2 Chìa khóa', 2)">
+                                <div class="node-empty-socket"><span>[SPRITE]</span></div>
+                                <div class="node-name">Acid Ăn Mòn</div>
+                                <div class="node-level">0/3</div>
+                            </div>
+
+                            <div class="conduit-line"></div>
+
+                            <!-- Tier 3: Sương Độc Lan Tỏa -->
+                            <div class="skill-node" id="node-poison-3" onclick="selectElementalNode('poison', 'Sương Độc Lan Tỏa', 'Cơ Chế Độc', 'Quái trúng độc khi chết sẽ phát nổ thành vũng lầy kịch độc tồn tại 5s, quái bước qua bị dính độc.', '0/1', '4 Chìa khóa', 3)">
+                                <div class="node-empty-socket"><span>[SPRITE]</span></div>
+                                <div class="node-name">Sương Độc</div>
+                                <div class="node-level">0/1</div>
+                            </div>
+
+                            <div class="conduit-line"></div>
+
+                            <!-- Tier 4: Ultimate Vạn Độc Quy Tông -->
+                            <div class="skill-node ultimate" id="node-poison-4" onclick="selectElementalNode('poison', 'VẠN ĐỘC QUY TÔNG', 'Tuyệt Kỹ Độc', 'Kích nổ toàn bộ độc tố trên mọi kẻ địch, gây sát thương kết liễu cực hạn ngay lập tức.', '0/1', '10 Chìa khóa', 4)">
+                                <div class="node-empty-socket"><span>[ULTI]</span></div>
+                                <div class="node-name">VẠN ĐỘC</div>
+                                <div class="node-level">0/1</div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- ==================== NHÁNH 2: CHIẾN ĐẤU (NODE ĐỂ TRỐNG) ==================== -->
+                <div class="branch-column branch-combat">
+                    <div class="branch-header">⚔️ NHÁNH CHIẾN ĐẤU</div>
+                    <div style="height: 38px;"></div>
+
+                    <!-- Tier 1 -->
+                    <div class="tier-row">
+                        <div class="skill-node" onclick="selectSkill('Tăng Sát Thương I', 'Chỉ Số Cơ Bản', 'Tăng 8% sát thương toàn bộ đòn bắn của Cung Thủ.', '0/5', '1 Chìa khóa')">
+                            <div class="node-empty-socket"><span>[SPRITE]</span></div>
+                            <div class="node-name">Sát Thương I</div>
+                            <div class="node-level">0/5</div>
+                        </div>
+                    </div>
+
+                    <div class="connector-line"></div>
+
+                    <!-- Tier 2 -->
+                    <div class="tier-row">
+                        <div class="skill-node" onclick="selectSkill('Chí Mạng I', 'Chỉ Số Cơ Bản', 'Tăng 6% tỷ lệ bạo kích và +25% sát thương bạo kích.', '0/3', '2 Chìa khóa')">
+                            <div class="node-empty-socket"><span>[SPRITE]</span></div>
+                            <div class="node-name">Chí Mạng I</div>
+                            <div class="node-level">0/3</div>
+                        </div>
+                        <div class="skill-node" onclick="selectSkill('Xuyên Giáp', 'Chỉ Số Cơ Bản', 'Mũi tên bỏ qua 18% giáp phòng ngự của quái thường và Boss.', '0/3', '2 Chìa khóa')">
+                            <div class="node-empty-socket"><span>[SPRITE]</span></div>
+                            <div class="node-name">Xuyên Giáp</div>
+                            <div class="node-level">0/3</div>
+                        </div>
+                    </div>
+
+                    <div class="connector-line"></div>
+
+                    <!-- Tier 3 -->
+                    <div class="tier-row">
+                        <div class="skill-node" onclick="selectSkill('Tâm Ngắm Chuẩn Xác', 'Chỉ Số', 'Tăng 15% tầm bắn và tăng 10% tỷ lệ đòn đánh trúng điểm yếu.', '0/3', '3 Chìa khóa')">
+                            <div class="node-empty-socket"><span>[SPRITE]</span></div>
+                            <div class="node-name">Tâm Ngắm</div>
+                            <div class="node-level">0/3</div>
+                        </div>
+                        <div class="skill-node" onclick="selectSkill('Cánh Lửa Tốc Đánh', 'Tốc Độ', 'Tăng 20% tốc độ bắn tên, giảm thời gian delay giữa các phát bắn.', '0/3', '3 Chìa khóa')">
+                            <div class="node-empty-socket"><span>[SPRITE]</span></div>
+                            <div class="node-name">Tốc Đánh</div>
+                            <div class="node-level">0/3</div>
+                        </div>
+                    </div>
+
+                    <div class="connector-line"></div>
+
+                    <!-- Tier 4 -->
+                    <div class="tier-row">
+                        <div class="skill-node" onclick="selectSkill('Hút Máu Chiến Đấu', 'Hồi Phục', 'Mỗi phát bắn trúng hồi phục 3.5% lượng sát thương gây ra thành máu.', '0/3', '4 Chìa khóa')">
+                            <div class="node-empty-socket"><span>[SPRITE]</span></div>
+                            <div class="node-name">Hút Máu</div>
+                            <div class="node-level">0/3</div>
+                        </div>
+                        <div class="skill-node" onclick="selectSkill('Sư Tử Khát Máu', 'Cường Hóa', 'Khi máu dưới 40%, tăng 35% sát thương và 20% tốc độ chạy.', '0/3', '4 Chìa khóa')">
+                            <div class="node-empty-socket"><span>[SPRITE]</span></div>
+                            <div class="node-name">Khát Máu</div>
+                            <div class="node-level">0/3</div>
+                        </div>
+                    </div>
+
+                    <div class="connector-line"></div>
+
+                    <!-- Ultimate Chiến Đấu -->
+                    <div class="tier-row">
+                        <div class="skill-node ultimate" onclick="selectSkill('CUỒNG BẠO CHIẾN THẦN', 'Tuyệt Kỹ Chiến Đấu', 'Kích hoạt cuồng nộ trong 12s: Tăng 60% tốc đánh, 100% bạo kích, bắn liên thanh xé gió.', '0/1', '10 Chìa khóa')">
+                            <div class="node-empty-socket"><span>[ULTI]</span></div>
+                            <div class="node-name">CUỒNG BẠO THẦN</div>
+                            <div class="node-level">0/1</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ==================== NHÁNH 3: SINH TỒN (NODE ĐỂ TRỐNG) ==================== -->
+                <div class="branch-column branch-survival">
+                    <div class="branch-header">🛡️ NHÁNH SINH TỒN</div>
+                    <div style="height: 38px;"></div>
+
+                    <!-- Tier 1 -->
+                    <div class="tier-row">
+                        <div class="skill-node" onclick="selectSkill('Tăng Sinh Lực I', 'Chỉ Số Sinh Mệnh', 'Tăng 120 Máu tối đa cho nhân vật.', '0/5', '1 Chìa khóa')">
+                            <div class="node-empty-socket"><span>[SPRITE]</span></div>
+                            <div class="node-name">Máu Tối Đa I</div>
+                            <div class="node-level">0/5</div>
+                        </div>
+                    </div>
+
+                    <div class="connector-line"></div>
+
+                    <!-- Tier 2 -->
+                    <div class="tier-row">
+                        <div class="skill-node" onclick="selectSkill('Bình Dược Hồi Phục', 'Hồi Máu', 'Hồi phục 6 máu mỗi giây khi không bị dính sát thương trong 4s.', '0/3', '2 Chìa khóa')">
+                            <div class="node-empty-socket"><span>[SPRITE]</span></div>
+                            <div class="node-name">Hồi Phục</div>
+                            <div class="node-level">0/3</div>
+                        </div>
+                        <div class="skill-node" onclick="selectSkill('Thân Pháp Né Tránh', 'Nhanh Nhẹn', 'Tăng 12% tỷ lệ né tránh hoàn toàn sát thương từ đòn đánh quái.', '0/3', '2 Chìa khóa')">
+                            <div class="node-empty-socket"><span>[SPRITE]</span></div>
+                            <div class="node-name">Thân Pháp</div>
+                            <div class="node-level">0/3</div>
+                        </div>
+                    </div>
+
+                    <div class="connector-line"></div>
+
+                    <!-- Tier 3 -->
+                    <div class="tier-row">
+                        <div class="skill-node" onclick="selectSkill('Giáp Kiên Cố', 'Phòng Thủ', 'Giảm 18% toàn bộ sát thương nhận vào từ Boss và bẫy gai.', '0/3', '3 Chìa khóa')">
+                            <div class="node-empty-socket"><span>[SPRITE]</span></div>
+                            <div class="node-name">Giáp Vàng</div>
+                            <div class="node-level">0/3</div>
+                        </div>
+                        <div class="skill-node" onclick="selectSkill('Giày Bay Tốc Độ', 'Di Chuyển', 'Tăng 18% tốc độ di chuyển cơ bản trên mọi địa hình.', '0/3', '3 Chìa khóa')">
+                            <div class="node-empty-socket"><span>[SPRITE]</span></div>
+                            <div class="node-name">Giày Bay</div>
+                            <div class="node-level">0/3</div>
+                        </div>
+                    </div>
+
+                    <div class="connector-line"></div>
+
+                    <!-- Tier 4 -->
+                    <div class="tier-row">
+                        <div class="skill-node" onclick="selectSkill('Kháng Khống Chế', 'Sinh Tồn', 'Giảm 40% thời gian bị làm chậm, choáng hoặc trúng độc.', '0/3', '4 Chìa khóa')">
+                            <div class="node-empty-socket"><span>[SPRITE]</span></div>
+                            <div class="node-name">Thánh Giá</div>
+                            <div class="node-level">0/3</div>
+                        </div>
+                        <div class="skill-node" onclick="selectSkill('Khiên Năng Lượng', 'Bảo Hộ', 'Tạo một lớp giáp ảo hấp thụ tối đa 250 sát thương, hồi lại sau mỗi 20s.', '0/3', '4 Chìa khóa')">
+                            <div class="node-empty-socket"><span>[SPRITE]</span></div>
+                            <div class="node-name">Khiên Năng Lượng</div>
+                            <div class="node-level">0/3</div>
+                        </div>
+                    </div>
+
+                    <div class="connector-line"></div>
+
+                    <!-- Ultimate Sinh Tồn -->
+                    <div class="tier-row">
+                        <div class="skill-node ultimate" onclick="selectSkill('BẤT TỬ NGHỊCH CẢNH', 'Tuyệt Kỹ Sinh Tồn', 'Khi lượng máu về 0, miễn nhiễm mọi sát thương trong 4.5s và hồi lập tức 50% sinh lực tối đa.', '0/1', '10 Chìa khóa')">
+                            <div class="node-empty-socket"><span>[ULTI]</span></div>
+                            <div class="node-name">BẤT TỬ NGHỊCH CẢNH</div>
+                            <div class="node-level">0/1</div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- ==================== BẢNG CHI TIẾT KỸ NĂNG BÊN PHẢI ==================== -->
+            <aside class="detail-panel">
+                <div>
+                    <div class="detail-header">
+                        <h3>CHI TIẾT KỸ NĂNG</h3>
+                        <div class="preview-slot-large" id="detailPreview">
+                            <span>[KÉO SPRITE]</span>
+                            <span style="font-size: 9px; color: #94a3b8; margin-top: 2px;">Preview 80x80</span>
+                        </div>
+                        <div class="detail-name" id="detailName">Khai Mở Băng Hàn</div>
+                        <div class="detail-type" id="detailType">Nguyên Tố Băng</div>
+                    </div>
+
+                    <div class="detail-body">
+                        <div class="info-row">
+                            <div class="info-title">MÔ TẢ KỸ NĂNG</div>
+                            <div class="info-desc" id="detailDesc">
+                                Mũi tên mang hàn khí, tạo hiệu ứng Băng dính lên quái khi trúng đòn và làm chậm 30% tốc chạy trong 3s.
+                            </div>
+                        </div>
+
+                        <div class="info-row">
+                            <div class="info-title">CẤP ĐỘ HIỆN TẠI</div>
+                            <div class="info-desc" id="detailLevel" style="color: #38bdf8; font-weight: bold;">0 / 1</div>
+                        </div>
+
+                        <div class="info-row">
+                            <div class="info-title">ĐIỀU KIỆN MỞ KHÓA</div>
+                            <div class="info-desc" id="detailCondition" style="color: #86efac;">Đã mở khóa (Sẵn sàng chọn)</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="detail-footer">
+                    <div class="cost-row">
+                        <span>Chi phí nâng cấp:</span>
+                        <div class="cost-value">
+                            <span>🗝️</span>
+                            <span id="detailCost">1 Chìa khóa</span>
+                        </div>
+                    </div>
+                    <button class="btn-upgrade" id="btnUpgrade" onclick="upgradeCurrentSkill()">CHỌN / NÂNG CẤP KỸ NĂNG</button>
+                </div>
+            </aside>
+        </div>
+    </div>
+
+    <!-- Logic Tương Tác: Khóa toàn bộ 3 nhánh nguyên tố còn lại & Đổi màu nền Chroma Key -->
+    <script>
+        // Hàm đổi màu nền để tách nền (Chroma Key)
+        function setBgColor(color) {
+            document.body.style.backgroundColor = color;
+        }
+
+        let chosenBranch = null; // 'ice', 'fire', 'light', 'poison'
+        let currentSelectedElem = null; // Node nguyên tố đang chọn
+
+        function selectElementalNode(branchKey, name, type, desc, level, cost, tier) {
+            currentSelectedElem = { branch: branchKey, tier: tier, name: name };
+
+            document.querySelectorAll('.skill-node').forEach(node => node.classList.remove('selected'));
+            if (event && event.currentTarget) {
+                event.currentTarget.classList.add('selected');
+            }
+
+            document.getElementById('detailName').innerText = name;
+            document.getElementById('detailType').innerText = type;
+            document.getElementById('detailDesc').innerText = desc;
+            document.getElementById('detailLevel').innerText = level;
+            document.getElementById('detailCost').innerText = cost;
+
+            const btn = document.getElementById('btnUpgrade');
+            const cond = document.getElementById('detailCondition');
+
+            // Kiểm tra xem nhánh này có bị khóa do đã chọn nhánh khác chưa
+            if (chosenBranch && chosenBranch !== branchKey) {
+                cond.innerHTML = `<span style="color:#ef4444; font-weight:bold;">🔒 ĐÃ KHÓA: Bạn đã chọn chuyên tu Hệ ${chosenBranch.toUpperCase()}!</span>`;
+                btn.classList.add('btn-disabled');
+                btn.innerText = 'NHÁNH NÀY ĐÃ BỊ KHÓA';
+            } else if (!chosenBranch) {
+                cond.innerHTML = '<span style="color:#86efac;">Sẵn sàng chọn (Nâng cấp sẽ phong ấn 3 hệ kia)</span>';
+                btn.classList.remove('btn-disabled');
+                btn.innerText = 'CHỌN HỆ NGUYÊN TỐ NÀY';
+            } else {
+                cond.innerHTML = '<span style="color:#86efac;">Đang tu luyện hệ này</span>';
+                btn.classList.remove('btn-disabled');
+                btn.innerText = 'NÂNG CẤP KỸ NĂNG';
+            }
+        }
+
+        function upgradeCurrentSkill() {
+            const btn = document.getElementById('btnUpgrade');
+            if (btn.classList.contains('btn-disabled')) return;
+
+            if (currentSelectedElem) {
+                const b = currentSelectedElem.branch;
+                if (!chosenBranch) {
+                    chosenBranch = b;
+                    // Kích hoạt nhánh được chọn, Khóa 3 nhánh còn lại
+                    const allBranches = ['ice', 'fire', 'light', 'poison'];
+                    allBranches.forEach(k => {
+                        const branchElem = document.getElementById('branch-' + k);
+                        if (k === b) {
+                            branchElem.classList.add('branch-active');
+                        } else {
+                            branchElem.classList.add('branch-locked');
+                        }
+                    });
+
+                    // Đổi cấp độ node tier 1 thành 1/1
+                    const t1Node = document.getElementById(`node-${b}-1`);
+                    if (t1Node) {
+                        t1Node.querySelector('.node-level').innerText = '1/1';
+                        t1Node.querySelector('.node-level').style.color = '#86efac';
+                    }
+
+                    alert(`CHÚC MỪNG!\nBạn đã chọn Chuyên Tu [HỆ ${b.toUpperCase()}]!\nToàn bộ các node của 3 hệ còn lại đã bị phong ấn vĩnh viễn!`);
+                } else {
+                    alert(`Nâng cấp thành công kỹ năng [${currentSelectedElem.name}]!`);
+                }
+
+                // Cập nhật lại UI detail
+                selectElementalNode(b, document.getElementById('detailName').innerText, document.getElementById('detailType').innerText, document.getElementById('detailDesc').innerText, '1/1', 'Đã sở hữu', currentSelectedElem.tier);
+            } else {
+                alert('Nâng cấp thành công kỹ năng!');
+            }
+        }
+
+        function resetElementalChoice() {
+            chosenBranch = null;
+            currentSelectedElem = null;
+            const allBranches = ['ice', 'fire', 'light', 'poison'];
+            allBranches.forEach(k => {
+                const branchElem = document.getElementById('branch-' + k);
+                branchElem.classList.remove('branch-active', 'branch-locked');
+                const t1Node = document.getElementById(`node-${k}-1`);
+                if (t1Node) {
+                    t1Node.querySelector('.node-level').innerText = '0/1';
+                    t1Node.querySelector('.node-level').style.color = '#38bdf8';
+                }
+            });
+            document.getElementById('btnUpgrade').classList.remove('btn-disabled');
+            selectElementalNode('ice', 'Khai Mở Băng Hàn', 'Nguyên Tố Băng', 'Mũi tên mang hàn khí, tạo hiệu ứng Băng dính lên quái khi trúng đòn và làm chậm 30% tốc chạy trong 3s.', '0/1', '1 Chìa khóa', 1);
+            alert('Đã reset toàn bộ hệ Nguyên Tố! Cả 4 hệ đã được mở lại để bạn tùy ý chọn lại.');
+        }
+
+        function selectSkill(name, type, desc, level, cost) {
+            currentSelectedElem = null; // không phải node nguyên tố
+            document.getElementById('detailName').innerText = name;
+            document.getElementById('detailType').innerText = type;
+            document.getElementById('detailDesc').innerText = desc;
+            document.getElementById('detailLevel').innerText = level;
+            document.getElementById('detailCost').innerText = cost;
+
+            document.querySelectorAll('.skill-node').forEach(node => node.classList.remove('selected'));
+            if (event && event.currentTarget) {
+                event.currentTarget.classList.add('selected');
+            }
+            const btn = document.getElementById('btnUpgrade');
+            btn.classList.remove('btn-disabled');
+            btn.innerText = 'NÂNG CẤP KỸ NĂNG';
+            document.getElementById('detailCondition').innerHTML = '<span style="color:#86efac;">Đã mở khóa</span>';
+        }
+
+        // Khởi tạo chọn node Băng đầu tiên
+        selectElementalNode('ice', 'Khai Mở Băng Hàn', 'Nguyên Tố Băng', 'Mũi tên mang hàn khí, tạo hiệu ứng Băng dính lên quái khi trúng đòn và làm chậm 30% tốc chạy trong 3s.', '0/1', '1 Chìa khóa', 1);
+    </script>
+</body>
+</html>
